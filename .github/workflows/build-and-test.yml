@@ -1,0 +1,38 @@
+name: Build and Test .NET Project
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-24.04
+
+    steps:
+
+      - name: Checkout the repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore
+
+      - name: Run Project_1 Tests
+        run: dotnet test TestProject1/TestProject1.csproj --no-build --verbosity normal
+
+      - name: Run Project_2 Tests
+        run: dotnet test TestProject2/TestProject2.csproj --no-build --verbosity normal
+
+      - name: Run Project_3 Tests
+        run: dotnet test TestProject3/TestProject3.csproj --no-build --verbosity normal
+        
